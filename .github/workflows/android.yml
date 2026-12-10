@@ -1,0 +1,36 @@
+name: android
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android/build.sh
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: bash android/test.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test
+          path: |
+            hota.apk
+            screen.png
+            u.xml
+      - run: |
+          git config user.name hota-bot
+          git config user.email hota-bot@users.noreply.github.com
+          mv screen.png android/screen.png
+          git add hota.apk android/screen.png
+          git commit -qm "build android app"
+          git pull -q --rebase && git push
