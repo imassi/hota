@@ -21,8 +21,12 @@ jobs:
           git config user.name hota-bot
           git config user.email hota-bot@users.noreply.github.com
           git add data
-          git diff --cached --quiet || (git commit -qm "update deals" && git push)
-      - run: mkdir -p site/data && cp index.html site/ && cp data/deals.js data/branches.js site/data/
+          git diff --cached --quiet || (git commit -qm "update deals" && git pull -q --rebase && git push)
+      - run: |
+          mkdir -p site/data
+          cp -r index.html manifest.webmanifest icons site/
+          cp data/deals.js data/branches.js site/data/
+          if [ -f hota.apk ]; then cp hota.apk site/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
