@@ -81,6 +81,45 @@ sub alpha55 {
   return @out;
 }
 
+# IKEA: صفحات العروض العامة
+sub ikea {
+  my @out;
+  for my $p ('offers/', 'offers/limited-time-offers/', 'cat/last-chance/') {
+    my $h = html("https://www.ikea.com/ma/fr/$p");
+    my @c = split /(?=<a [^>]*price-module__product-link)/, $h; shift @c;
+    for my $b (@c) {
+      my ($n, $u) = $b =~ /^<a [^>]*aria-label="([^"]+)"[^>]*href="([^"?#]+)/ or next;
+      my ($o) = $b =~ /price-module__comparison-price.*?price__sr-text">([^<]*)DH/s or next;
+      my ($pr) = $b =~ /price-module__current-price.*?price__sr-text">([^<]*)DH/s or next;
+      next if substr($b, 0, 4000) =~ /ikea-family-price|Prix IKEA Family/i;   # سعر خاص بالأعضاء
+      push @out, { n => clean($n), p => num(clean($pr)), o => num(clean($o)), u => $u, k => 'maison' };
+    }
+  }
+  return @out;
+}
+# كارفور: متجره الرسمي Bringo. ملف robots يمنع ?page= فنقرأ أول صفحة من كل قسم فقط
+sub carrefour {
+  my $root = '/fr_MA/stores/carrefour-hypermarket';
+  my (@out, %done, %got); my $t0 = time;
+  my @q = map { [$_, $_] } html("https://www.bringo.ma$root") =~ m{href="$root/([a-z0-9-]+)"}g;
+  while (my $x = shift @q) {
+    my ($c, $top) = @$x;
+    next if $done{$c}++; last if keys %done > 160 || time - $t0 > 540;   # 9 دقائق كحد أقصى
+    my $h = eval { html("https://www.bringo.ma$root/$c") }; next unless $h;
+    push @q, map { [$_, $top] } $h =~ m{href="$root/([a-z0-9-]+)"}g;
+    while ($h =~ /ecommerce_item\((\{.*?\}), 'select_item'\)"\s+href="([^"?]+)/gs) {
+      my ($j, $u) = ($1, $2);
+      $j =~ s/&quot;/"/g; $j =~ s/&#0?39;/'/g; $j =~ s/&amp;/&/g;
+      my $d = eval { JSON::PP->new->decode($j) } or next;
+      next unless ($d->{price} // 0) > 0 && ($d->{initial_price} // 0) > $d->{price};
+      next if $got{ $u =~ /(\d+)$/ ? $1 : $u }++;   # المنتج نفسه يظهر في أكثر من قسم
+      my $nm = clean($d->{item_name}); $nm =~ s/\.$//;
+      push @out, { n => $nm, p => $d->{price} / 100, o => $d->{initial_price} / 100, u => "https://www.bringo.ma$u", k => "$top $c" };
+    }
+  }
+  return @out;
+}
+
 # القسم يُستنتج من اسم المنتج وقسمه في المتجر
 sub tags {
   my ($s, $d) = @_;
@@ -88,9 +127,11 @@ sub tags {
   $t{women}  = 1 if $t =~ /\b(femmes?|lingerie|grossesse|robe|jupe|brassi[èe]re)\b/;
   $t{kids}   = 1 if $t =~ /\b(enfants?|b[ée]b[ée]s?|filles?|gar[çc]ons?|jouets?|bavoir|jeux?|puzzle|poup[ée]e)\b/;
   $t{beauty} = 1 if $t =~ /beaut|s[èe]che-cheveux|lisseur|shamp|cr[èe]me solaire|d[ée]odorant|parfum|maquill|[ée]pilat|pese-personne|soin|bijou|perles/;
+  delete $t{kids} if $s eq 'I' && $t =~ /jeu \d+ p/;   # «jeu 2 portes» عند IKEA ليس لعبة
   $t{tech}   = 1 if $t =~ /multim|informatique|gaming|\btv\b|smart|[ée]couteur|casque audio|enceinte|chargeur|usb|t[ée]l[ée]phone/;
   $t{style}  = 1 if $s eq 'D';
-  $t{food}   = 1 if $t =~ /cr[èe]merie|biscuiterie|fromage|[ée]picerie|boisson|surgel|charcuterie|chocolat\b/ && $s eq 'S' && !$t{beauty};
+  $t{food}   = 1 if $t =~ /cr[èe]merie|biscuiterie|fromage|[ée]picerie|boisson|surgel|charcuterie|chocolat\b/ && $s =~ /^[SC]$/ && !$t{beauty};
+  $t{food}   = 1 if $s eq 'C' && !$t{beauty} && $t =~ /epicerie|boisson|laitiers|cereales|biscuits|glaces|charcuterie|marche-|gourmandises|boulangerie|magie-des-fetes/;
   $t{home}   = 1 if !$t{food} && !$t{tech} && !$t{beauty} && !$t{style} && !$t{kids};
   return [sort keys %t];
 }
@@ -101,6 +142,8 @@ my @STORES = (
   [S => 'أسواق السلام', 'https://aswakassalam.com/', \&aswak],
   [D => 'Decathlon',    'https://www.decathlon.ma/', \&decathlon],
   [A => 'Alpha55',      'https://alpha55.ma/',       \&alpha55],
+  [I => 'IKEA',         'https://www.ikea.com/ma/', \&ikea],
+  [C => 'كارفور (Bringo)', 'https://www.bringo.ma/', \&carrefour],
 );
 my $prev = load('deals.json', { stores => {}, deals => [] });
 my $hist = load('history.json', { start => $today, items => {} });

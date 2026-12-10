@@ -30,7 +30,7 @@ h1{margin:0;font:400 38px/1.15 var(--display)}
 .tick{position:absolute;inset-inline:0;border-top:1px dashed #6a5fe0;font-size:11px;color:#cfcaff;direction:ltr;text-align:left;padding-left:6px}
 #rail{position:absolute;inset:0;display:flex;gap:8px;overflow:auto hidden;padding:0 20px}
 .deal{flex:none;width:96px;height:100%;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transform-origin:50% 0;animation:sway 1.3s ease-out}
-.S{--c:var(--lemon)}.A{--c:var(--pink)}.D{--c:var(--mint)}
+.S{--c:var(--lemon)}.A{--c:var(--pink)}.D{--c:var(--mint)}.I{--c:#ffb36b}.C{--c:#a9d4ff}.L{--c:#e4e1ff}
 .thread{flex:none;width:3px;background:var(--c)}
 .knot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--ink);margin-bottom:-5px;z-index:1}
 .tag{flex:none;width:96px;padding:14px 6px 12px;background:var(--c);border-radius:48px 48px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -106,18 +106,23 @@ const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US') + ' در�
 const CATS = [['all', 'الكل'], ['new', 'جديد اليوم'], ['women', 'نساء'], ['beauty', 'جمال وعناية'], ['style', 'ستايل ورياضة'], ['u100', 'أقل من 100 درهم'], ['home', 'دار وكوزينة'], ['tech', 'تقنية'], ['kids', 'أطفال'], ['food', 'قفة']];
 let deals = [], stores = {}, at = 0, s = { tab: 'home', cat: 'all', mode: 'pct', bcat: 'all', shown: 40 };
 const BR = window.HOTA_BRANCHES.map(([s, city, name, addr, tel, lat, lng]) => ({ s, city, name, addr, tel, lat, lng }));
+const DELIV = window.HOTA_DELIVERY || {};
 const CITIES = [...new Set(BR.map((b) => b.city))].sort((a, b) => a.localeCompare(b, 'ar'));
 let city = '', me = null, geo = ''; try { city = localStorage.hotaCity || ''; } catch (e) {}
 if (!CITIES.includes(city)) city = '';
-const here = (d) => !city || BR.some((b) => b.s === d.s && b.city === city);
+const here = (d) => !city || BR.some((b) => b.s === d.s && b.city === city) || (DELIV[d.s] || []).includes(city);
 const km = (b) => { const r = Math.PI / 180, x = Math.sin((b.lat - me.lat) * r / 2) ** 2 + Math.cos(me.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - me.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
-const near = (l) => me ? l.slice().sort((a, b) => km(a) - km(b)) : l;
+const dist = (b) => b.lat ? km(b) : 1e9; // فرع بلا إحداثيات يأتي آخرًا
+const near = (l) => me ? l.slice().sort((a, b) => dist(a) - dist(b)) : l;
 function branch(b) {
-  const a = el('a', '', 'افتح الخريطة'); a.href = 'https://www.google.com/maps/search/?api=1&query=' + b.lat + ',' + b.lng; a.target = '_blank'; a.rel = 'noopener';
+  const a = el('a', '', 'افتح الخريطة'); a.href = 'https://www.google.com/maps/search/?api=1&query=' + (b.lat ? b.lat + ',' + b.lng : encodeURIComponent(stores[b.s].name + ' ' + b.name + ' Maroc')); a.target = '_blank'; a.rel = 'noopener';
   let t = null; if (b.tel) { t = el('a', ''); t.href = 'tel:' + b.tel; const n = el('span', '', b.tel); n.dir = 'ltr'; n.style.marginInlineStart = '6px'; t.append('اتصل:', n); }
   const ad = el('span', '', b.addr); ad.dir = 'auto';
-  return el('div', 'br ' + b.s, null, [el('b', '', stores[b.s].name + '، ' + b.city + ' (' + b.name + ')' + (me ? '، ' + km(b).toFixed(1) + ' كلم' : '')), ad, el('div', 'acts', null, [a, t])]);
+  return el('div', 'br ' + b.s, null, [el('b', '', stores[b.s].name + '، ' + b.city + ' (' + b.name + ')' + (me && b.lat ? '، ' + km(b).toFixed(1) + ' كلم' : '')), ad, el('div', 'acts', null, [a, t])]);
 }
+// متاجر لا نستطيع سحب أثمانها: رابط لصفحتها الرسمية فقط
+const LINKS = [['مرجان', 'يمنع السحب الآلي من موقعه.', 'https://www.marjane.ma/'], ['Kitea', 'يمنع السحب الآلي من موقعه.', 'https://www.kitea.com/'], ['بيم', 'ينشر عروضه صورًا لا أثمانًا مكتوبة.', 'https://www.bim.ma/'], ['كارفور: العروض والفروع', 'ما تراه في هوتة هو أثمان متجره الإلكتروني Bringo.', 'https://carrefour.ma/']];
+const links = () => [el('b', '', 'متاجر تفتحها بنفسك'), ...LINKS.map(([n, why, u]) => { const a = el('a', '', 'افتح موقعه'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return el('div', 'br L', null, [el('b', '', n), el('span', '', why), el('div', 'acts', null, [a])]); })];
 function locate() {
   if (!navigator.geolocation) { geo = 'المتصفح لا يدعم تحديد الموقع.'; return draw(); }
   geo = 'نحدد موقعك…'; draw();
@@ -146,7 +151,7 @@ function draw() {
     rail();
   } else if (s.tab === 'stores') {
     const l = near(BR.filter((b) => !city || b.city === city));
-    $('branches').replaceChildren(...[me ? null : btn('near', geo || 'رتّب حسب الأقرب إليّ', locate), ...l.map(branch)].filter(Boolean));
+    $('branches').replaceChildren(...[me ? null : btn('near', geo || 'رتّب حسب الأقرب إليّ', locate), ...l.filter((b) => stores[b.s]).map(branch), ...links()].filter(Boolean));
   } else if (s.tab === 'budget') { $('bcats').replaceChildren(...chips('bcat', draw)); budget(); }
   else {
     const l = saved.map((u) => deals.find((d) => d.u === u)).filter(Boolean);
@@ -183,6 +188,7 @@ function budget() {
 }
 function places(d) {
   const all = BR.filter((b) => b.s === d.s), l = near(all.filter((b) => !city || b.city === city));
+  if (!all.length) return [el('p', 'note', 'هذا العرض من متجره الإلكتروني، بالتوصيل في: ' + (DELIV[d.s] || []).join('، ') + '. قد يختلف الثمن في المحل.')];
   if (!l.length) return [el('p', 'note', 'لا يوجد فرع في ' + city + '.')];
   const box = el('div', '', null, l.slice(0, 3).map(branch)); box.style.cssText = 'width:100%;display:flex;flex-direction:column;gap:8px';
   return [box, l.length > 3 && btn('x', 'كل الفروع (' + l.length + ')', () => box.replaceChildren(...l.map(branch)))];
@@ -195,7 +201,7 @@ function open(d) {
     el('div', '', null, [el('span', 'now', fmt(d.p)), el('span', 'old', fmt(d.o))]), el('div', '', 'توفّر ' + fmt(d.save)),
     d.v ? el('b', '', 'أقل ثمن سجلناه خلال 30 يومًا') : d.low && el('b', '', 'كان أرخص خلال 30 يومًا: ' + fmt(d.low)), go,
     btn('save', on ? 'أزِله من القائمة' : 'عيني فيه', () => { saved = on ? saved.filter((u) => u !== d.u) : saved.concat(d.u); try { localStorage.hotaSaved = JSON.stringify(saved); } catch (e) {} open(d); if (s.tab === 'saved') draw(); }),
-    el('b', '', city ? 'فروع المتجر في ' + city : 'فروع المتجر'), el('p', 'note', 'الموقع لا يذكر أي فرع يوجد فيه المنتج. اتصل قبل أن تتنقل.'), ...places(d),
+    el('b', '', DELIV[d.s] ? 'أين يوجد؟' : city ? 'فروع المتجر في ' + city : 'فروع المتجر'), !DELIV[d.s] && el('p', 'note', 'الموقع لا يذكر أي فرع يوجد فيه المنتج. اتصل قبل أن تتنقل.'), ...places(d),
     el('p', 'note', 'الثمنان كما نشرهما المتجر ' + ago(stores[d.s].at) + '، وقد يتغيران.'), btn('x', 'إغلاق', () => $('dlg').close())]));
 }
 $('fresh').onclick = () => show(el('div', 'src', null, [el('h1', '', 'من أين تأتي الأثمان؟'), el('p', '', 'من مواقع المتاجر نفسها فقط. لا نكتب أي ثمن بأيدينا.'),

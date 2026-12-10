@@ -36,5 +36,12 @@ window.HOTA_BRANCHES=[
 ['A','الدار البيضاء','Anfaplace Mall','Boulevard de la Corniche','',33.5981358,-7.6646407],
 ['A','الدار البيضاء','Les Myriades','A3, Bouskoura','',33.4393287,-7.6312942],
 ['A','الدار البيضاء','Aeria Mall','Ancienne aérogare','',33.562977,-7.6631301],
-['A','الرباط','Carrousel Mall','Av. Chebanate','',33.9807359,-6.8938814]
+['A','الرباط','Carrousel Mall','Av. Chebanate','',33.9807359,-6.8938814],
+['I','الدار البيضاء','Zenata','Autoroute Casablanca-Mohammedia, sortie Zenata','',null,null],
+['I','الدار البيضاء','Morocco Mall','1, Bd de l’Océan, Ain Diab','',null,null],
+['I','تطوان','Cabo','Route de Cabo Negro, entre Tétouan et M’diq','',null,null],
+['I','الرباط','Pop-up Ryad Square','Ryad Square','',null,null]
 ];
+// متاجر تبيع بالتوصيل عبر الإنترنت: المدن التي يذكرها موقعها
+window.HOTA_DELIVERY={C:['الدار البيضاء','المحمدية','الرباط','تمارة','سلا','طنجة','تطوان','مراكش','أكادير']};
+
