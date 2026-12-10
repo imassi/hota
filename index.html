@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3022b8">
+<title>هوتة: تخفيضات المتاجر المغربية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#170f4f;--blue:#3022b8;--lemon:#ffe04d;--pink:#ffa6cf;--mint:#8fe8d0;--display:Lalezar,'Readex Pro',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:#fff;font-family:'Readex Pro',Tahoma,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{position:relative;height:100dvh;max-width:1100px;margin:auto;background:var(--blue);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0}
+.logo{font:400 46px/1 var(--display);color:var(--lemon)}
+#fresh{min-height:44px;padding:0 14px;border:1.5px solid #8f86ee;border-radius:22px;font-size:12px;font-weight:500}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+h1{margin:0;font:400 38px/1.15 var(--display)}
+.lead{margin:6px 20px 10px;font:500 15px/1.6 'Readex Pro',Tahoma,sans-serif}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 20px 4px;flex:none;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#4436d2;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink)}
+.modes{gap:20px;padding-top:2px}
+.mode{min-height:44px;padding:0;font-size:14px;font-weight:600;color:#e4e1ff;flex:none}
+.mode[aria-pressed=true]{color:var(--lemon);text-decoration:underline 2px;text-underline-offset:7px}
+#stage{position:relative;flex:1;min-height:0;border-top:5px solid var(--lemon);margin-top:4px}
+.tick{position:absolute;inset-inline:0;border-top:1px dashed #6a5fe0;font-size:11px;color:#cfcaff;direction:ltr;text-align:left;padding-left:6px}
+#rail{position:absolute;inset:0;display:flex;gap:8px;overflow:auto hidden;padding:0 20px}
+.deal{flex:none;width:96px;height:100%;padding:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transform-origin:50% 0;animation:sway 1.3s ease-out}
+.S{--c:var(--lemon)}.A{--c:var(--pink)}.D{--c:var(--mint)}
+.thread{flex:none;width:3px;background:var(--c)}
+.knot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px var(--ink);margin-bottom:-5px;z-index:1}
+.tag{flex:none;width:96px;padding:14px 6px 12px;background:var(--c);border-radius:48px 48px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.big{font:400 30px/1.05 var(--display);direction:ltr}
+.price{font-size:13px;font-weight:700}
+.name{font-size:12px;line-height:1.4;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.flag{font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:9px;padding:1px 8px}
+.more{flex:none;align-self:center;width:110px;min-height:60px;border-radius:30px;background:#fff;color:var(--ink);font-weight:600}
+.pad{padding:8px 20px 0}
+.sum{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding:4px 0 12px}
+#amount{font:400 64px/1.1 var(--display);color:var(--lemon);margin-top:8px}
+#bud{width:100%;height:44px;accent-color:var(--lemon);flex:none}
+.list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+.item{flex:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:30px 14px 14px 30px;padding:8px 16px;background:var(--c);color:var(--ink);text-align:start;font-size:14px;font-weight:600}
+.item b{white-space:nowrap}.item i{font:400 20px var(--display)}
+.br{flex:none;border-radius:16px;padding:12px 14px;background:var(--c);color:var(--ink);font-size:14px;text-align:start;display:flex;flex-direction:column;gap:2px}
+.br .acts{display:flex;gap:8px}.br a{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink);padding-inline-end:12px}
+.sheet .br{width:100%;background:#ffffff80}
+.city{min-height:44px;border-radius:22px;border:1.5px solid #8f86ee;background:var(--blue);color:#fff;padding:0 12px;font-size:13px;font-weight:600}
+.near{flex:none;min-height:48px;border-radius:24px;background:#fff;color:var(--ink);font-weight:600;font-size:14px}
+nav{flex:none;display:flex;background:var(--ink);padding:8px 12px max(14px,env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:48px;border-radius:24px;font-size:14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--lemon);color:var(--ink)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:100dvh;color:var(--ink);background:none}
+dialog[open]{animation:rise .3s ease-out}
+dialog::backdrop{background:#170f4fd9}
+.sheet{background:var(--c);border-radius:120px 120px 0 0;padding:34px 28px 26px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.sheet .pct{font:400 92px/1 var(--display);direction:ltr}
+.sheet h2{margin:0;font-size:20px;line-height:1.4}
+.now{font-size:30px;font-weight:700}.old{font-size:18px;text-decoration:line-through;margin-inline-start:14px}
+.go,.save{width:100%;min-height:52px;border-radius:26px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--ink);color:#fff;margin-top:10px}.save{border:2px solid var(--ink)}
+.note{margin:0;font-size:12px;line-height:1.6}.x{min-height:44px;font-weight:600;font-size:14px}
+.src{background:var(--ink);color:#fff;padding:24px 20px;border-radius:28px 28px 0 0;border-top:5px solid var(--lemon);display:flex;flex-direction:column;gap:12px}
+.store{display:flex;justify-content:space-between;gap:8px;padding:16px;border-radius:16px;background:var(--c);color:var(--ink);font-weight:600;font-size:14px}
+@keyframes sway{0%{transform:rotate(7deg)}35%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}100%{transform:none}}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="logo">هوتة</div><div style="display:flex;gap:8px"><select id="city" class="city" aria-label="المدينة"></select><button id="fresh"></button></div></header>
+<main id="v-home">
+<h1 class="lead">تبّع الخيط، تلقا الهوتة</h1>
+<div class="row" id="cats"></div>
+<div class="row modes" id="modes"></div>
+<div id="stage"><div id="ticks" aria-hidden="true"></div><div id="rail" tabindex="0" aria-label="شريط العروض"></div></div>
+</main>
+<main id="v-budget" class="pad" hidden>
+<h1>شحال عندك اليوم؟</h1>
+<label for="bud" style="font-size:14px;line-height:1.6;margin-top:4px">حرّك الميزانية، ونجمع لك أكبر توفير ممكن.</label>
+<div id="amount"></div>
+<input id="bud" type="range" min="50" max="1500" step="50" value="500">
+<div class="row" id="bcats" style="padding:0 0 8px"></div>
+<div class="sum"><span id="pay"></span><span id="won" style="color:var(--mint)"></span></div>
+<div class="list" id="basket"></div>
+</main>
+<main id="v-saved" class="pad" hidden><h1 style="margin-bottom:12px">عيني فيه</h1><div class="list" id="saved"></div></main>
+<main id="v-stores" class="pad" hidden><h1>فين كاينين؟</h1><p class="note" style="margin:6px 0 10px;font-size:13px;line-height:1.7">فروع المتاجر التي نتابع تخفيضاتها. مواقعها لا تذكر أي فرع يوجد فيه كل منتج، فاتصل قبل أن تتنقل.</p><div class="list" id="branches"></div></main>
+<nav id="nav"></nav>
+</div>
+<dialog id="dlg"></dialog>
+<script src="data/branches.js"></script>
+<script src="data/deals.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+// كل النصوص القادمة من المتاجر تُكتب كنص عادي، لا كـHTML
+const el = (tag, cls, text, kids) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; (kids || []).forEach((k) => k && e.append(k)); return e; };
+const btn = (cls, text, fn, on) => { const b = el('button', cls, text); b.onclick = fn; if (on != null) b.setAttribute('aria-pressed', on); return b; };
+const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US') + ' درهم';
+const CATS = [['all', 'الكل'], ['new', 'جديد اليوم'], ['women', 'نساء'], ['beauty', 'جمال وعناية'], ['style', 'ستايل ورياضة'], ['u100', 'أقل من 100 درهم'], ['home', 'دار وكوزينة'], ['tech', 'تقنية'], ['kids', 'أطفال'], ['food', 'قفة']];
+let deals = [], stores = {}, at = 0, s = { tab: 'home', cat: 'all', mode: 'pct', bcat: 'all', shown: 40 };
+const BR = window.HOTA_BRANCHES.map(([s, city, name, addr, tel, lat, lng]) => ({ s, city, name, addr, tel, lat, lng }));
+const CITIES = [...new Set(BR.map((b) => b.city))].sort((a, b) => a.localeCompare(b, 'ar'));
+let city = '', me = null, geo = ''; try { city = localStorage.hotaCity || ''; } catch (e) {}
+if (!CITIES.includes(city)) city = '';
+const here = (d) => !city || BR.some((b) => b.s === d.s && b.city === city);
+const km = (b) => { const r = Math.PI / 180, x = Math.sin((b.lat - me.lat) * r / 2) ** 2 + Math.cos(me.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - me.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const near = (l) => me ? l.slice().sort((a, b) => km(a) - km(b)) : l;
+function branch(b) {
+  const a = el('a', '', 'افتح الخريطة'); a.href = 'https://www.google.com/maps/search/?api=1&query=' + b.lat + ',' + b.lng; a.target = '_blank'; a.rel = 'noopener';
+  let t = null; if (b.tel) { t = el('a', ''); t.href = 'tel:' + b.tel; const n = el('span', '', b.tel); n.dir = 'ltr'; n.style.marginInlineStart = '6px'; t.append('اتصل:', n); }
+  const ad = el('span', '', b.addr); ad.dir = 'auto';
+  return el('div', 'br ' + b.s, null, [el('b', '', stores[b.s].name + '، ' + b.city + ' (' + b.name + ')' + (me ? '، ' + km(b).toFixed(1) + ' كلم' : '')), ad, el('div', 'acts', null, [a, t])]);
+}
+function locate() {
+  if (!navigator.geolocation) { geo = 'المتصفح لا يدعم تحديد الموقع.'; return draw(); }
+  geo = 'نحدد موقعك…'; draw();
+  navigator.geolocation.getCurrentPosition((p) => { me = { lat: p.coords.latitude, lng: p.coords.longitude }; geo = ''; draw(); }, () => { geo = 'لم نتمكن من معرفة موقعك. اختر المدينة من الأعلى.'; draw(); }, { timeout: 10000 });
+}
+let saved = []; try { saved = JSON.parse(localStorage.hotaSaved || '[]'); } catch (e) {}
+const inCat = (d, c) => c === 'all' || (c === 'u100' ? d.p < 100 : c === 'new' ? d.new : d.t.includes(c));
+
+function take(x) {
+  stores = x.stores; at = x.at;
+  deals = x.deals.map((d) => ({ ...d, save: d.o - d.p, pct: Math.round(100 * (d.o - d.p) / d.o) }));
+  // منتج واحد بألوان أو مقاسات كثيرة يظهر مرة واحدة
+  const seen = new Set();
+  deals = deals.filter((d) => { const k = d.s + d.p + '|' + d.o + '|' + d.n.toLowerCase().split(/\s+/).slice(0, 4).join(' '); return seen.has(k) ? false : seen.add(k); });
+}
+const ago = (t) => { const m = Math.round((Date.now() / 1000 - t) / 60); return m < 2 ? 'الآن' : m < 60 ? 'قبل ' + m + ' دقيقة' : m < 1440 ? 'قبل ' + Math.round(m / 60) + ' ساعة' : 'قبل ' + Math.round(m / 1440) + ' يوم'; };
+
+function draw() {
+  $('fresh').textContent = 'سُحب ' + ago(at);
+  ['home', 'budget', 'stores', 'saved'].forEach((t) => { $('v-' + t).hidden = s.tab !== t; });
+  $('nav').replaceChildren(...[['home', 'الخيوط'], ['budget', 'شحال عندك؟'], ['stores', 'الفروع'], ['saved', 'عيني فيه']].map(([id, l]) => btn('', l, () => { s.tab = id; draw(); }, s.tab === id)));
+  const chips = (key, act) => CATS.filter(([c]) => deals.some((d) => here(d) && inCat(d, c))).map(([c, l]) => btn('chip', l, () => { s[key] = c; act(); }, s[key] === c));
+  if (s.tab === 'home') {
+    $('cats').replaceChildren(...chips('cat', reset));
+    $('modes').replaceChildren(...[['pct', 'أكبر نسبة'], ['save', 'أكبر توفير بالدرهم']].map(([m, l]) => btn('mode', l, () => { s.mode = m; reset(); }, s.mode === m)));
+    rail();
+  } else if (s.tab === 'stores') {
+    const l = near(BR.filter((b) => !city || b.city === city));
+    $('branches').replaceChildren(...[me ? null : btn('near', geo || 'رتّب حسب الأقرب إليّ', locate), ...l.map(branch)].filter(Boolean));
+  } else if (s.tab === 'budget') { $('bcats').replaceChildren(...chips('bcat', draw)); budget(); }
+  else {
+    const l = saved.map((u) => deals.find((d) => d.u === u)).filter(Boolean);
+    $('saved').replaceChildren(...(l.length ? l.map(item) : [el('p', '', saved.length ? 'العروض التي اخترتها انتهت.' : 'لم تختر شيئًا بعد. افتح أي عرض واضغط «عيني فيه» ليبقى هنا.')]));
+  }
+}
+function reset() { s.shown = 40; draw(); $('rail').scrollLeft = 0; }
+function rail() {
+  const k = s.mode, list = deals.filter((d) => here(d) && inCat(d, s.cat)).sort((a, b) => b[k] - a[k]);
+  const room = Math.max(60, $('stage').clientHeight - 170), max = Math.max(1, ...list.map((d) => d.save));
+  $('ticks').replaceChildren(...(k === 'pct' ? [20, 40, 60, 80].map((p) => { const t = el('div', 'tick', '-' + p + '%'); t.style.top = room * p / 100 + 'px'; return t; }) : []));
+  $('rail').replaceChildren(...list.slice(0, s.shown).map((d) => {
+    const th = el('span', 'thread'); th.style.height = Math.round(room * (k === 'pct' ? d.pct / 100 : 0.1 + 0.85 * d.save / max)) + 'px';
+    const name = el('span', 'name', d.n); name.dir = 'auto';
+    const b = el('button', 'deal ' + d.s, null, [th, el('span', 'knot'), el('span', 'tag', null, [
+      el('span', 'big', k === 'pct' ? '-' + d.pct + '%' : '-' + Math.round(d.save)), el('span', 'price', fmt(d.p)), name, (d.v || d.new) && el('span', 'flag', d.v ? 'أقل ثمن' : 'جديد')])]);
+    b.setAttribute('aria-label', d.n + '، ' + fmt(d.p) + ' بدل ' + fmt(d.o) + '، ' + stores[d.s].name);
+    b.onclick = () => open(d); return b;
+  }), ...(list.length > s.shown ? [btn('more', 'عرض المزيد', () => { const x = $('rail').scrollLeft; s.shown += 40; rail(); $('rail').scrollLeft = x; })] : []));
+}
+function item(d) {
+  const n = el('span', '', d.n); n.dir = 'auto'; const p = el('i', '', '-' + d.pct + '%'); p.dir = 'ltr';
+  const b = el('button', 'item ' + d.s, null, [n, el('b', '', fmt(d.p) + ' ', [p])]); b.onclick = () => open(d); return b;
+}
+function budget() {
+  const b = +$('bud').value, best = new Map();
+  // منتج واحد من كل نوع (أول كلمة من الاسم)، حتى لا نقترح ثلاثة سيشوارات
+  deals.forEach((d) => { if (d.p > b || !here(d) || !inCat(d, s.bcat)) return; const g = d.n.toLowerCase().split(/[\s-]+/)[0]; const o = best.get(g); if (!o || d.save > o.save) best.set(g, d); });
+  const dp = Array.from({ length: b + 1 }, () => ({ v: 0, ids: [] }));
+  best.forEach((d) => { const c = Math.ceil(d.p); for (let w = b; w >= c; w--) { const v = dp[w - c].v + d.save; if (dp[w - c].ids.length < 6 && v > dp[w].v) dp[w] = { v, ids: dp[w - c].ids.concat(d) }; } });
+  const l = dp[b].ids.slice().sort((x, y) => y.save - x.save), sum = (k) => fmt(l.reduce((t, d) => t + d[k], 0));
+  $('amount').textContent = fmt(b); $('pay').textContent = 'تدفع ' + sum('p'); $('won').textContent = 'توفّر ' + sum('save');
+  $('basket').replaceChildren(...(l.length ? l.map(item) : [el('p', '', 'لا يوجد عرض بهذه الميزانية في هذا القسم.')]));
+}
+function places(d) {
+  const all = BR.filter((b) => b.s === d.s), l = near(all.filter((b) => !city || b.city === city));
+  if (!l.length) return [el('p', 'note', 'لا يوجد فرع في ' + city + '.')];
+  const box = el('div', '', null, l.slice(0, 3).map(branch)); box.style.cssText = 'width:100%;display:flex;flex-direction:column;gap:8px';
+  return [box, l.length > 3 && btn('x', 'كل الفروع (' + l.length + ')', () => box.replaceChildren(...l.map(branch)))];
+}
+function show(...kids) { $('dlg').replaceChildren(...kids); if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; }
+function open(d) {
+  const on = saved.includes(d.u), h = el('h2', '', d.n); h.dir = 'auto';
+  const go = el('a', 'go', 'شاهده في موقع المتجر'); go.href = /^https:\/\//.test(d.u) ? d.u : '#'; go.target = '_blank'; go.rel = 'noopener';
+  show(el('div', 'sheet ' + d.s, null, [el('div', 'pct', '-' + d.pct + '%'), h, el('div', '', 'من ' + stores[d.s].name),
+    el('div', '', null, [el('span', 'now', fmt(d.p)), el('span', 'old', fmt(d.o))]), el('div', '', 'توفّر ' + fmt(d.save)),
+    d.v ? el('b', '', 'أقل ثمن سجلناه خلال 30 يومًا') : d.low && el('b', '', 'كان أرخص خلال 30 يومًا: ' + fmt(d.low)), go,
+    btn('save', on ? 'أزِله من القائمة' : 'عيني فيه', () => { saved = on ? saved.filter((u) => u !== d.u) : saved.concat(d.u); try { localStorage.hotaSaved = JSON.stringify(saved); } catch (e) {} open(d); if (s.tab === 'saved') draw(); }),
+    el('b', '', city ? 'فروع المتجر في ' + city : 'فروع المتجر'), el('p', 'note', 'الموقع لا يذكر أي فرع يوجد فيه المنتج. اتصل قبل أن تتنقل.'), ...places(d),
+    el('p', 'note', 'الثمنان كما نشرهما المتجر ' + ago(stores[d.s].at) + '، وقد يتغيران.'), btn('x', 'إغلاق', () => $('dlg').close())]));
+}
+$('fresh').onclick = () => show(el('div', 'src', null, [el('h1', '', 'من أين تأتي الأثمان؟'), el('p', '', 'من مواقع المتاجر نفسها فقط. لا نكتب أي ثمن بأيدينا.'),
+  ...Object.entries(stores).map(([id, x]) => el('div', 'store ' + id, null, [el('span', '', x.name), el('span', '', x.count + ' عرض، ' + (x.ok ? ago(x.at) : 'تعذر آخر سحب'))])), btn('x', 'إغلاق', () => $('dlg').close())]));
+$('dlg').onclick = (e) => { if (e.target === $('dlg')) $('dlg').close(); };
+$('bud').oninput = budget;
+$('city').append(new Option('كل المدن', ''), ...CITIES.map((c) => new Option(c, c))); $('city').value = city;
+$('city').onchange = (e) => { city = e.target.value; try { localStorage.hotaCity = city; } catch (x) {} reset(); };
+addEventListener('resize', () => { if (s.tab === 'home') rail(); });
+// كل 10 دقائق نقرأ آخر ملف أثمان، بدون إعادة فتح التطبيق
+setInterval(() => { const x = document.createElement('script'); x.src = 'data/deals.js?' + Date.now(); x.onload = () => { x.remove(); if (window.HOTA.at !== at) take(window.HOTA); draw(); }; x.onerror = () => x.remove(); document.head.append(x); }, 600000);
+if (window.HOTA) { take(window.HOTA); draw(); } else document.querySelector('.lead').textContent = 'لم نجد ملف الأثمان. شغّل collect.pl أولًا.';
+</script>
+</body>
+</html>
