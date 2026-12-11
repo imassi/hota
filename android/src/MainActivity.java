@@ -14,7 +14,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-// يعرض موقع هوتة بملء الشاشة. روابط المتاجر والهاتف تُفتح خارج التطبيق.
+// يعرض موقع الريكلام بملء الشاشة. روابط المتاجر والهاتف تُفتح خارج التطبيق.
 public class MainActivity extends Activity {
   static final String HOME = "https://imassi.github.io/hota/";
   WebView web;
@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     web = new WebView(this);
-    web.setBackgroundColor(0xFF3022B8);
+    web.setBackgroundColor(0xFFF3B8A2);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
       }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (!r.isForMainFrame()) return;
-        v.loadDataWithBaseURL(HOME, "<html dir='rtl'><meta name='viewport' content='width=device-width'><body style='background:#3022b8;color:#fff;font:20px sans-serif;text-align:center;padding-top:35vh'>لا يوجد اتصال بالإنترنت<br><br><a style='color:#ffe04d' href='" + HOME + "'>أعد المحاولة</a>", "text/html", "utf-8", null);
+        v.loadDataWithBaseURL(HOME, "<html dir='rtl'><meta name='viewport' content='width=device-width'><body style='background:#06312a;color:#fff;font:20px sans-serif;text-align:center;padding-top:35vh'>لا يوجد اتصال بالإنترنت<br><br><a style='color:#f4ae2b' href='" + HOME + "'>أعد المحاولة</a>", "text/html", "utf-8", null);
       }
     });
     web.setWebChromeClient(new WebChromeClient() {

@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><style name="Hota" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/blue</item><item name="android:statusBarColor">@color/blue</item><item name="android:navigationBarColor">@color/ink</item></style><color name="blue">#3022b8</color><color name="ink">#170f4f</color></resources>
+<resources><style name="Hota" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/wall</item><item name="android:statusBarColor">@color/deep</item><item name="android:navigationBarColor">@color/deep</item></style><color name="wall">#f3b8a2</color><color name="deep">#06312a</color></resources>
