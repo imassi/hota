@@ -183,6 +183,9 @@ for my $st (@STORES) {
     $d->{low} = $min + 0 if $min < $d->{p};
     $d->{v} = 1 if $h->{first} le $cut && $min >= $d->{p} && keys %{ $h->{d} } >= 15;
     $d->{new} = 1 if $h->{first} eq $today && $hist->{start} lt $today;
+    $d->{f} = $h->{first};                 # متى رأيناه أول مرة
+    my %prices = map { $_ => 1 } values %{ $h->{d} };
+    $d->{h} = [map { [$_, $h->{d}{$_} + 0] } sort keys %{ $h->{d} }] if keys %prices > 1;   # تاريخ الثمن إن تغيّر
     $h->{seen} = $today;
   }
   push @deals, @ok;

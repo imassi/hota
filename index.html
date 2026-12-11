@@ -41,7 +41,7 @@ header .in{display:flex;align-items:center;gap:12px;min-height:62px}
 .logo i::after{content:"";width:13px;height:13px;background:var(--deep);clip-path:var(--star)}
 header select{margin-inline-start:auto;max-width:140px;min-height:44px;border:1px solid #4d7a6f;border-radius:10px;background:var(--deep);color:#fff;padding:0 10px;font-size:14px}
 nav{position:fixed;z-index:30;inset:auto 0 0;display:flex;background:var(--deep);color:#cfe3dc;padding:6px 8px max(8px,env(safe-area-inset-bottom))}
-nav button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;border-radius:12px;white-space:nowrap}
+nav button{position:relative;flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;border-radius:12px;white-space:nowrap}
 nav svg{width:24px;height:24px}
 nav button[aria-pressed=true]{color:var(--saffron)}
 svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -102,16 +102,38 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
 .grid>p{grid-column:1/-1;padding:24px 0}
-.card{display:flex;flex-direction:column;text-align:start;background:var(--white);border-radius:16px;overflow:hidden;transition:transform .2s}
+.card{position:relative;display:flex;flex-direction:column;text-align:start;background:var(--white);border-radius:16px;overflow:hidden;transition:transform .2s}
+.hit{display:flex;flex-direction:column;flex:1;width:100%;text-align:start}
+.sv{position:absolute;inset:8px auto auto 8px;width:44px;height:44px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+.sv svg{width:23px;height:23px}.sv[aria-pressed=true]{background:var(--madder);color:#fff}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.sc{background:var(--deep);color:var(--saffron);border-radius:8px;padding:0 9px;font:800 14px/1.75 var(--display)}
+.sheet .sc{font-size:18px}
+.drop{background:var(--green);color:#fff;border-radius:6px;padding:0 8px;font-size:12px;font-weight:600;align-self:start}
+.warn{background:#fbe0a8;border-radius:12px;padding:10px 14px;font-size:14px}
+.shelf{padding-top:14px}.shelf .top{display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:auto;padding:8px 18px 12px}
+.shelf .top button{min-height:44px;font-weight:700;color:var(--madder);text-decoration:underline;text-underline-offset:5px}
+.shelf .rowc{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 18px;scroll-snap-type:x proximity;scrollbar-width:none;max-width:1160px;margin:auto}
+.shelf .card{flex:none;width:172px;scroll-snap-align:start;scroll-margin:18px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.words .chip{background:#fff6;border-color:#06312a4d}
+.shop{flex:none;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 16px 8px 18px;border-radius:16px;background:var(--white);border:1px solid var(--line);text-align:start;font-weight:700;font-size:15px;line-height:1.35}
+.shop i{width:38px;height:38px;background:var(--c,var(--rose));clip-path:var(--star)}
+.shop small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.shop[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.shop[aria-pressed=true] small{color:#cfe3dc}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.spark{width:100%;height:84px;display:block}
+nav em{position:absolute;top:4px;inset-inline-start:calc(50% + 8px);font:700 11px/18px var(--display);min-width:18px;border-radius:9px;background:var(--madder);color:#fff;text-align:center;padding:0 4px}
 .card:hover{transform:translateY(-4px)}
-.card .hd{position:relative;background:var(--c);height:104px;padding:12px 14px;overflow:hidden}
-.card .hd b{font:900 33px/1.1 var(--display);direction:ltr;display:block;text-align:right}
-.card .hd span{font-size:12px;font-weight:700}
-.card .hd i{position:absolute;inset-inline-end:-18px;bottom:-22px;width:104px;height:104px;background:#ffffff6b}
-.card .hd svg{width:44px;height:44px}
+.card .hd{position:relative;background:var(--c);height:168px;overflow:hidden}
+.card .hd b{position:absolute;inset:14px 14px auto auto;font:900 27px/1.1 var(--display);direction:ltr}
+.card .hd i{position:absolute;left:50%;bottom:0;width:104px;height:112px;margin-left:-52px;background:var(--white);clip-path:path("M18 112V81A46 46 0 1 1 86 81V112Z")}
+.card .hd svg{width:52px;height:52px;margin-top:8px;stroke-width:1.4}
+.card .save{font-size:13px;font-weight:700;color:var(--green)}
+.buy{margin:0 14px 14px;min-height:44px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:15px}
+.buy:hover{background:var(--madder)}
 .card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .t{font-size:14px;line-height:1.45;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:41px}
-.card .p{margin-top:auto;font-size:18px;font-weight:700;line-height:1.3}.card s,.sheet s{font-weight:400;color:var(--soft);font-size:13px;display:block}
+.card .p{margin-top:auto;font-size:23px;font-weight:700;line-height:1.3}.card s,.sheet s{font-weight:400;color:var(--soft);font-size:13px;display:block}
 .card .st{font-size:13px;color:var(--soft)}
 .card .mk{align-self:start;background:var(--madder);color:#fff;border-radius:6px;padding:0 8px;font-size:12px;font-weight:600}
 .end{display:flex;justify-content:center;padding:24px 0 36px}.end .more{background:var(--deep);color:#fff}
@@ -158,6 +180,7 @@ body{padding-bottom:0}
 header .in{min-height:76px;gap:28px}.logo{font-size:34px}
 nav{position:static;background:none;padding:0;gap:4px}
 nav button{flex:none;flex-direction:row;min-height:48px;padding:0 14px;font-size:15px;gap:8px}
+nav em{position:static}
 .wall{padding-top:0}.wall .in{grid-template-columns:1.1fr 1fr;align-items:center;gap:48px}
 .wall .say{font-size:19px}.gatebox{margin-top:34px;align-self:end}
 .cats{justify-content:center;padding-top:34px}.cat i{width:84px;height:84px}.cat svg{width:36px;height:36px}.cat{font-size:15px;min-height:128px}
@@ -184,6 +207,7 @@ h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)
 <h1 id="slogan">تبّع الخيط، تلقا الريكلام</h1>
 <p class="say">تخفيضات المتاجر الكبرى في المغرب، مجموعة ليك فبلاصة وحدة.</p>
 <label class="find"><span id="lens"></span><input id="q" type="search" placeholder="على شنو كتقلّب؟" aria-label="ابحث في العروض" enterkeyhint="search"></label>
+<div class="words" id="words" hidden></div>
 <button id="fresh"></button>
 </div>
 <div class="gatebox" id="gatebox">
@@ -192,9 +216,10 @@ h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)
 </div>
 </div></section>
 <div class="cats" id="cats"></div>
+<div id="shelves"></div>
 <section class="souk dark" id="souk"><div class="ribbon" aria-hidden="true"></div><div class="top"><h2>سوق الخيوط</h2><div class="seg" id="modes"></div></div>
 <div id="stage"><div id="ticks" aria-hidden="true"></div><div id="rail" tabindex="0" aria-label="شريط العروض"></div></div></section>
-<section class="all" id="all"><div class="top"><h2 id="count"></h2><select id="sort" aria-label="الترتيب"><option value="pct">أكبر نسبة</option><option value="save">أكبر توفير</option><option value="p">الأرخص أولًا</option></select></div>
+<section class="all" id="all"><div class="top"><h2 id="count"></h2><div class="pick"><button class="chip" id="follow" hidden></button><select id="max" aria-label="الثمن"><option value="0">كل الأثمان</option><option value="50">حتى 50 درهم</option><option value="100">حتى 100 درهم</option><option value="300">حتى 300 درهم</option><option value="1000">حتى 1000 درهم</option></select><select id="sort" aria-label="الترتيب"><option value="score">الأفضل</option><option value="pct">أكبر نسبة</option><option value="save">أكبر توفير</option><option value="p">الأرخص أولًا</option></select></div></div>
 <div class="chips" id="shops"></div><div class="in"><div class="grid" id="list"></div><div class="end" id="end"></div></div></section>
 </main>
 
@@ -205,7 +230,7 @@ h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)
 
 <main id="v-stores" class="page" hidden><div class="in"><h1>فين كاينين؟</h1><p class="lead">فروع المتاجر التي نتابع تخفيضاتها. مواقعها لا تذكر أي فرع يوجد فيه كل منتج، فاتصل قبل أن تتنقل.</p><button class="near" id="near"></button><div class="brs" id="branches"></div></div></main>
 
-<main id="v-saved" class="page" hidden><div class="in"><h1>عيني فيه</h1><p class="lead">العروض التي اخترتها، محفوظة في هذا الجهاز.</p><div class="grid" id="saved"></div></div></main>
+<main id="v-saved" class="page" hidden><div class="in"><h1>عيني فيه</h1><p class="lead">العروض التي اخترتها، محفوظة في هذا الجهاز. إذا نزل ثمن أحدها، تجده معلّمًا هنا.</p><div class="purse dark" id="bag" hidden></div><div class="grid" id="saved"></div></div></main>
 
 <footer class="dark"><div class="ribbon" aria-hidden="true"></div><div class="in">
 <p><b>الريكلام موقع مستقل.</b> لا تربطه شراكة ولا تمثيل بأي متجر مذكور فيه. أسماء المتاجر والعلامات ملك لأصحابها، ونذكرها فقط لنبيّن مصدر كل عرض. لا نستعمل شعاراتها ولا صورها.</p>
@@ -226,15 +251,20 @@ const auto = (e) => { e.dir = 'auto'; return e; };
 const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US') + ' درهم';
 // رسوم أصلية لأشياء مغربية: براد، بلغة، فنار، قفة، خلالة، طرومبية
 const ICONS = {
+  // رسوم أصلية حسب نوع المنتج
+  shirt: 'M8 4 4 6.5 2.500 11 6 12v8h12v-8l3.500-1L20 6.500 16 4a4 4 0 0 1-8 0Z', pants: 'M7 3h10l1.500 18H14l-2-12-2 12H5.500ZM7 6.500h10', shoe: 'M3 8v9.500h18V15c0-2-2-2.500-4-3.200-2.500-.9-4-2.500-5-4.800L9 9.500c-2 .8-4 .3-6-1.500ZM3 14.500h18', swim: 'M8 3v4c0 3-2 3-2 6 4 0 6 3 6 8 0-5 2-8 6-8 0-3-2-3-2-6V3M8 6c2 3 6 3 8 0', cap: 'M4 15a8 8 0 0 1 16 0M4 15h17.500M2.500 18c4-3 10-3 14-3M12 7V5.500',
+  sock: 'M9 3h7v9l-8 7.500a3 3 0 0 1-4-4.500l5-4ZM9 6.500h7', bag: 'M6 8h12l1 13H5ZM9 8V6a3 3 0 0 1 6 0v2', ball: 'M12 3a9 9 0 1 0 .01 0M12 8l4 3-1.500 4.500h-5L8 11ZM12 3v5M16 11l4.600-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11 3.400 9.500', bike: 'M6 12.500a4 4 0 1 0 .01 0M18 12.500a4 4 0 1 0 .01 0M6 16.500 9.500 9h6l2.500 7.500M9.500 9l3.500 7.500 3-6M8 7h3M15.500 9 15 6h2.500', gym: 'M7 12h10M7 7v10M4.500 9v6M17 7v10M19.500 9v6M2.500 12h2M19.500 12h2', tent: 'M12 4 2.500 20h19ZM12 10 8 20M12 10l4 10', fish: 'M3 12c4-6 10-6 14 0-4 6-10 6-14 0ZM17 12l4.500-4v8ZM7 11.500v.1',
+  fridge: 'M7 2.500h10v19H7ZM7 10h10M9.500 5.500v2M9.500 12.500v3', washer: 'M5 3h14v18H5ZM12 8.500a4.500 4.500 0 1 0 .01 0M8 5.700h3M9 13.500c2-1.500 4 1.500 6 0', pan: 'M3 10h12v3a6 6 0 0 1-12 0ZM15 11h7', mixer: 'M8 3h8l-1.500 11h-5ZM8 14h8l1.500 7h-11ZM16 5h3v5l-3.500 1M12 17.500v.1', iron: 'M3 18c0-5 3-8 8-8h6l2.500 8ZM8 6h8.500l.5 4', screen: 'M3 4h18v12H3ZM8 20h8M12 16v4', bed: 'M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.500 11v.1', sofa: 'M6 12V5h12v7M4 11v6h16v-6M6 17v3M18 17v3M6 13.500h12', towel: 'M5 4h14v16H5ZM5 8h14M5 16h14', bottle: 'M10 3h4v4h-4ZM8 10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v11H8ZM8 13h8v4H8', cup: 'M6 5h11v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3ZM17 8h2.500v5H17', glasses: 'M2.500 11h7v1a3.500 3.500 0 0 1-7 0ZM14.500 11h7v1a3.500 3.500 0 0 1-7 0ZM9.500 11.500c1.500-1 3.500-1 5 0', tree: 'M12 3 7 9.500h2.500L5.500 15H9l-3.500 4h13L15 15h3.500l-4-5.500H17ZM12 19v3',
+  winter: 'M12 3v18M4.200 7.500l15.600 9M4.200 16.500l15.600-9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500', pack: 'M4 8h16v12H4ZM4 12h16M12 8v12M12 8c-4 0-5-5-2-5 2 0 2 5 2 5s0-5 2-5c3 0 2 5-2 5', clear: 'M4 4h8l9 9-8 8-9-9ZM8 8v.1',
   all: 'M8 4h8M8 20h8M9 4c0 4-3 4-3 8s3 4 3 8M15 4c0 4 3 4 3 8s-3 4-3 8M7 9.5l10 2M6.5 13l11 2', new: 'M12 8a4 4 0 1 0 .01 0M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19',
   women: 'M12 2.500a2.500 2.500 0 1 0 .01 0M12 7.500 19 18H5zM12 11v3.500M12 18v4M8 18v2M16 18v2', beauty: 'M12 2.500a6 6 0 1 0 .01 0M12 14.500V22M9.500 8a3 3 0 0 1 2.500-2.500', style: 'M2.500 15.500c4.500 0 6.500-1.500 8.500-5 2 2.500 6 3.500 8.500 2.500 1.200-.5 1.500-2 .5-3.500 2.500 1.500 2.500 8.500-2 8.500H5c-2.500 0-2.500-2.500-2.500-2.500z',
   u100: 'M12 3a9 9 0 1 0 .01 0M12 7.500l3 3v3l-3 3-3-3v-3z', home: 'M7 10h9c2.500 3 1.500 8-1 9.500H8C5.500 18 4.500 13 7 10zM8.500 10c0-4 6-4 6 0M11.500 7V4.500M16.700 14c2 0 2.800-3 3-6l1.800-1M5.800 12c-4-1-4 5-.3 4.500', tech: 'M12 2v2.500M7 9l5-4.500L17 9zM7 9v7h10V9M10.300 9v7M13.700 9v7M8 16l4 5 4-5',
   kids: 'M5 8h14l-7 13zM12 3v5M6.500 11.500c3 2 8 2 11 0', food: 'M4 10.500h16L18 20.500H6zM7.500 10.500c0-9 9-9 9 0M5 15.500h14', home2: 'M4 21V11a8 8 0 0 1 16 0v10M9 21v-8a3 3 0 0 1 6 0v8', purse: 'M5 9h14l1.500 8c.3 2-1 3.500-3 3.500h-11c-2 0-3.300-1.500-3-3.500zM8 9c0-6 8-6 8 0M12 13.500v3', pin: 'M12 21.500c5-6 7-8.500 7-12a7 7 0 1 0-14 0c0 3.500 2 6 7 12zM12 7a2.500 2.500 0 1 0 .01 0', eye: 'M2 12c5-8.500 15-8.500 20 0-5 8.500-15 8.500-20 0zM12 9a3 3 0 1 0 .01 0', lens: 'M10.500 4a6.500 6.500 0 1 0 .01 0M15.500 15.500 21 21', fwd: 'M9 5l7 7-7 7', back: 'M15 5l-7 7 7 7' };
 const icon = (k) => { const n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[k]); s.append(p); return s; };
-const CATS = [['all', 'الكل'], ['new', 'جديد اليوم'], ['women', 'نساء'], ['beauty', 'جمال وعناية'], ['style', 'ستايل ورياضة'], ['u100', 'أقل من 100 درهم'], ['home', 'دار وكوزينة'], ['tech', 'تقنية'], ['kids', 'أطفال'], ['food', 'قفة']];
+const CATS = [['all', 'الكل'], ['new', 'جديد اليوم'], ['winter', 'الشتا'], ['clear', 'تصفية'], ['pack', 'باكات'], ['women', 'نساء'], ['beauty', 'جمال وعناية'], ['style', 'ستايل ورياضة'], ['u100', 'أقل من 100 درهم'], ['home', 'دار وكوزينة'], ['tech', 'تقنية'], ['kids', 'أطفال'], ['food', 'قفة']];
 const TABS = [['home', 'الرئيسية', 'home2'], ['budget', 'شحال عندك؟', 'purse'], ['stores', 'الفروع', 'pin'], ['saved', 'عيني فيه', 'eye']];
 let deals = [], stores = {}, at = 0, doors = [], door = 0;
-const s = { tab: 'home', cat: 'all', mode: 'pct', sort: 'pct', shop: '', q: '', bcat: 'all', shown: 40, n: 24 };
+const s = { tab: 'home', cat: 'all', mode: 'pct', sort: 'score', max: 0, shop: '', q: '', bcat: 'all', shown: 40, n: 24 };
 const BR = window.HOTA_BRANCHES.map(([s, city, name, addr, tel, lat, lng]) => ({ s, city, name, addr, tel, lat, lng }));
 const DELIV = window.HOTA_DELIVERY || {};
 const CITIES = [...new Set(BR.map((b) => b.city))].sort((a, b) => a.localeCompare(b, 'ar'));
@@ -258,13 +288,25 @@ function locate() {
   navigator.geolocation.getCurrentPosition((p) => { me = { lat: p.coords.latitude, lng: p.coords.longitude }; geo = ''; draw(); }, () => { geo = 'لم نتمكن من معرفة موقعك. اختر المدينة من الأعلى.'; draw(); }, { timeout: 10000 });
 }
 let saved = []; try { saved = JSON.parse(localStorage.hotaSaved || '[]'); } catch (e) {}
-const inCat = (d, c) => c === 'all' || (c === 'u100' ? d.p < 100 : c === 'new' ? d.new : d.t.includes(c));
-const kind = (d) => ['food', 'beauty', 'tech', 'kids', 'women', 'style', 'home'].find((c) => d.t.includes(c)) || 'home';
+let watch = {}, words = []; try { watch = JSON.parse(localStorage.hotaWatch || '{}'); words = JSON.parse(localStorage.hotaWords || '[]'); } catch (e) {}
+const store = () => { try { localStorage.hotaSaved = JSON.stringify(saved); localStorage.hotaWatch = JSON.stringify(watch); localStorage.hotaWords = JSON.stringify(words); } catch (e) {} };
+// نحفظ الثمن يوم اختار الزائر العرض، لنخبره إذا نزل
+function toggle(d) { if (saved.includes(d.u)) { saved = saved.filter((u) => u !== d.u); delete watch[d.u]; } else { saved = saved.concat(d.u); watch[d.u] = d.p; } store(); badge(); }
+const drop = (d) => saved.includes(d.u) && watch[d.u] > d.p ? watch[d.u] - d.p : 0;
+// التقييم من 10: نسبة التخفيض ومبلغ التوفير وتاريخ الثمن. ما فوق 80% ينقص لأن ثمنه الأصلي مشكوك فيه
+const score = (d) => Math.round(10 * Math.max(1, Math.min(10, Math.min(d.pct, 70) / 70 * 5.5 + Math.min(Math.log10(d.save + 1) / 3.2, 1) * 3 + (d.v ? 1.5 : 0) - (d.low ? 2 : 0) - (d.pct > 80 ? 2.5 : 0)))) / 10;
+// الشتا والباكات تُعرف من اسم المنتج. التصفية: من 60 إلى 80%
+const WINTER = /\b(doudounes?|polaires?|manteaux?|parkas?|anoraks?|bonnets?|gants?|echarpes?|pulls?|couettes?|couvertures?|plaids?|chauffages?|radiateurs?|chaude?s?|hiver|neige|ski|bottes?|thermiques?|pyjamas?)\b/, PACK = /\b(pack|lot de|lot|ensemble|set|coffret)\b/;
+const inCat = (d, c) => c === 'all' || (c === 'winter' ? !d.t.includes('food') && !/golf|boxe|muscul|velo|running|football|gaming|\bvoile\b/.test(d.key) && WINTER.test(d.key) : c === 'pack' ? PACK.test(d.key) : c === 'clear' ? d.pct >= 60 && d.pct <= 80 : c === 'u100' ? d.p < 100 : c === 'new' ? d.new : d.t.includes(c));
+// أول كلمة تطابق اسم المنتج تختار رسمه
+const LOOK = [['tree', /sapin|guirlande|noel/], ['cap', /casquette|bonnet|chapeau/], ['glasses', /lunettes?|masque de/], ['sock', /chaussettes?/], ['shoe', /chaussures?|baskets?|bottes?|sandales?|claquettes?|tongs?|crampons|sneakers?/], ['swim', /maillots? de bain|bikini|culotte|neoprene|combinaison|1 piece|une piece/], ['tent', /\btente|tipi|camping|couchage/], ['bag', /\bsacs?\b|sac a dos|valise|bagage|cabas/], ['fish', /peche|poisson|moulinet|\bthon\b|sardine/], ['bike', /\bvelos?\b|\bvtt\b|cadre|derailleur/], ['gym', /haltere|musculation|fitness mat|\bpoids\b|disque|elastique/], ['pants', /pantalon|legging|short|jogging|\bjean/], ['shirt', /shirt|maillot|debardeur|sweat|veste|polo|manteau|doudoune|polaire|pull|chemise|pyjama|coupe.vent/], ['ball', /raquette|tennis|\bballons?\b|football|basketball/], ['fridge', /refrigerateur|congelateur|frigo/], ['washer', /machine a laver|lave.linge|lave.vaisselle|seche.linge/], ['iron', /repasser|\bfer\b|vapeur/], ['screen', /\btv\b|televiseur|ecran|smart|pouces/], ['mixer', /mixeur|blender|hachoir|batteur|presse|robot|moulin\b|centrifugeuse|batteuse/], ['pan', /poele|casserole|friteuse|grill|plancha|tefal|marmite|cocotte|four\b|faitout/], ['bed', /matelas|\blit\b|couette|oreiller|sommier/], ['towel', /serviette|drap|rideau|housse|tapis|plaid|nappe|torchon/], ['sofa', /chaise|canape|fauteuil|tabouret|\btable\b|banc\b/], ['cup', /bouilloire|verre|tasse|mug|cafetiere|bol\b|carafe/], ['bottle', /nivea|shampoo?ing|creme|lotion|gel douche|deodorant|parfum|savon/]];
+const kind = (d) => (LOOK.find(([, r]) => r.test(d.key)) || [0])[0] ||  ['food', 'beauty', 'tech', 'kids', 'women', 'style', 'home'].find((c) => d.t.includes(c)) || 'home';
 const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 function take(x) {
   stores = x.stores; at = x.at;
   deals = x.deals.map((d) => ({ ...d, save: d.o - d.p, pct: Math.round(100 * (d.o - d.p) / d.o), key: plain(d.n + ' ' + x.stores[d.s].name) }));
+  deals.forEach((d) => { d.score = score(d); });
   // منتج واحد بألوان أو مقاسات كثيرة يظهر مرة واحدة
   const seen = new Set();
   deals = deals.filter((d) => { const k = d.s + d.p + '|' + d.o + '|' + d.n.toLowerCase().split(/\s+/).slice(0, 4).join(' '); return seen.has(k) ? false : seen.add(k); });
@@ -275,15 +317,16 @@ const ago = (t) => { const m = Math.round((Date.now() / 1000 - t) / 60); return 
 function draw() {
   $('fresh').textContent = 'آخر تحديث للأثمان: ' + ago(at);
   TABS.forEach(([t]) => { $('v-' + t).hidden = s.tab !== t; });
-  $('nav').replaceChildren(...TABS.map(([id, l, ic]) => { const b = btn('', null, () => { if (s.tab === id) scrollTo(0, 0); location.hash = id; }, s.tab === id); b.append(icon(ic), l); return b; }));
+  $('nav').replaceChildren(...TABS.map(([id, l, ic]) => { const b = btn('', null, () => { if (s.tab === id) scrollTo(0, 0); location.hash = id; }, s.tab === id); b.append(icon(ic), l); if (id === 'saved') b.id = 'eye'; return b; }));
+  badge();
   const cats = CATS.filter(([c]) => deals.some((d) => here(d) && inCat(d, c)));
   if (s.tab === 'home') {
     $('cats').replaceChildren(...cats.map(([c, l]) => { const b = btn('cat', null, () => { s.cat = c; reset(); }, s.cat === c); b.append(el('i', '', null, [icon(ICONS[c] ? c : 'all')]), l); return b; }));
     $('modes').replaceChildren(...[['pct', 'أكبر نسبة'], ['save', 'أكبر توفير']].map(([m, l]) => btn('', l, () => { s.mode = m; s.shown = 40; draw(); $('rail').scrollLeft = 0; }, s.mode === m)));
     const ids = Object.keys(stores).filter((id) => deals.some((d) => d.s === id && here(d)));
     if (!ids.includes(s.shop)) s.shop = '';
-    $('shops').replaceChildren(btn('chip', 'كل المتاجر', () => { s.shop = ''; s.n = 24; draw(); }, !s.shop), ...ids.map((id) => btn('chip', stores[id].name, () => { s.shop = id; s.n = 24; draw(); }, s.shop === id)));
-    gate(); rail(); list();
+    $('shops').replaceChildren(...[''].concat(ids).map((id) => { const b = btn('shop ' + id, null, () => { s.shop = id; s.n = 24; draw(); }, s.shop === id); b.append(el('i'), el('span', '', id ? stores[id].name : 'كل المتاجر', [el('small', '', deals.filter((d) => here(d) && (!id || d.s === id)).length.toLocaleString('en-US') + ' عرض')])); return b; }));
+    hung(); shelves(); gate(); rail(); list();
   } else if (s.tab === 'stores') {
     $('near').textContent = geo || 'رتّب حسب الأقرب إليّ'; $('near').hidden = !!me;
     $('branches').replaceChildren(...near(BR.filter((b) => stores[b.s] && (!city || b.city === city))).map(branch), ...links());
@@ -291,15 +334,48 @@ function draw() {
     $('bcats').replaceChildren(...cats.map(([c, l]) => btn('chip', l, () => { s.bcat = c; draw(); }, s.bcat === c))); budget();
   } else {
     const l = saved.map((u) => deals.find((d) => d.u === u)).filter(Boolean);
+    bag(l); l.sort((a, b) => drop(b) - drop(a));
     $('saved').replaceChildren(...(l.length ? l.map(card) : [el('p', '', saved.length ? 'العروض التي اخترتها انتهت.' : 'لم تختر شيئًا بعد. افتح أي عرض واضغط «عيني فيه» ليبقى هنا.')]));
   }
+}
+function badge() { const n = deals.filter(drop).length, b = $('eye'); if (!b) return; b.querySelectorAll('em').forEach((e) => e.remove()); if (n) b.append(el('em', '', n)); }
+function bag(l) {
+  $('bag').hidden = !l.length; if (!l.length) return;
+  const sum = (k) => fmt(l.reduce((t, d) => t + d[k], 0));
+  const a = link('more', 'صيفط اللائحة فواتساب', 'https://wa.me/?text=' + encodeURIComponent('لائحتي من الريكلام:\n\n' + l.map((d) => '- ' + d.n + ': ' + fmt(d.p) + ' (' + stores[d.s].name + ')\n' + d.u).join('\n') + '\n\nالمجموع: ' + sum('p')));
+  a.style.cssText = 'display:inline-flex;align-items:center;text-decoration:none;margin-top:12px';
+  $('bag').replaceChildren(el('div', 'sum', null, [el('span', '', 'المجموع ' + sum('p')), el('span', '', 'توفّر ' + sum('save'))]), a);
+}
+// الكلمات التي يتتبعها الزائر
+const hits = (w) => { const p = plain(w).split(/\s+/); return deals.filter((d) => here(d) && p.every((x) => d.key.includes(x))); };
+function hung() {
+  $('words').hidden = !words.length;
+  $('words').replaceChildren(...words.map((w) => { const l = hits(w), n = l.filter((d) => d.new).length; return btn('chip', w + ': ' + l.length + (n ? '، ' + n + ' جديد' : ''), () => { $('q').value = s.q === w ? '' : w; $('q').oninput(); if (s.q) $('all').scrollIntoView(); }, s.q === w); }));
+}
+function shelves() {
+  $('shelves').hidden = !!s.q || s.cat !== 'all'; if ($('shelves').hidden) return;
+  const l = deals.filter(here).sort((a, b) => b.score - a.score);
+  // عرضان من كل متجر على الأكثر بالتناوب، حتى لا يملأ متجر واحد الرف
+  const mix = (a) => { const n = {}; return a.filter((d) => (n[d.s] = (n[d.s] || 0) + 1) <= 3).slice(0, 12); };
+  const all = (f) => () => { f(); s.n = 24; draw(); $('all').scrollIntoView(); };
+  $('shelves').replaceChildren(...[['مختارات اليوم', l, () => { s.sort = $('sort').value = 'score'; }], ['جديد اليوم', l.filter((d) => d.new), () => { s.cat = 'new'; }], ['بأقل من 50 درهم', l.filter((d) => d.p <= 50), () => { s.max = 50; $('max').value = '50'; }]].filter(([, a]) => a.length > 3)
+    .map(([t, a, f]) => el('section', 'shelf', null, [el('div', 'top', null, [el('h2', '', t), btn('', 'شوف الكل', all(f))]), el('div', 'rowc', null, mix(a).map(card))])));
+}
+// رسم تاريخ الثمن، فقط إذا تغيّر فعلًا
+function spark(d) {
+  if (!d.h || d.h.length < 2) return null;
+  const n = 'http://www.w3.org/2000/svg', g = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path'), v = d.h.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v);
+  g.setAttribute('viewBox', '0 0 300 84'); g.setAttribute('preserveAspectRatio', 'none'); g.setAttribute('class', 'spark'); g.setAttribute('aria-hidden', 'true');
+  let path = ''; v.forEach((y, i) => { const X = 6 + 288 * i / (v.length - 1), Y = 10 + 64 * (hi - y) / (hi - lo || 1); path += i ? 'H' + X + 'V' + Y : 'M' + X + ' ' + Y; });
+  p.setAttribute('d', path); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#a3213a'); p.setAttribute('stroke-width', '4'); g.append(p);
+  return el('div', '', null, [el('b', '', 'تاريخ الثمن: بين ' + fmt(lo) + ' و' + fmt(hi)), g]);
 }
 function reset() { s.shown = 40; s.n = 24; draw(); $('rail').scrollLeft = 0; }
 // باب اليوم: أقوى عرض من كل متجر. نستثني ما فوق 80% لأنه غالبًا ثمن أصلي مبالغ فيه
 function gate() {
-  const l = deals.filter((d) => here(d) && inCat(d, s.cat) && d.pct <= 80).sort((a, b) => b.pct * Math.log(b.save + 1) - a.pct * Math.log(a.save + 1));
-  doors = Object.keys(stores).map((id) => l.find((d) => d.s === id)).filter(Boolean).sort((a, b) => b.pct - a.pct);
-  $('gatebox').hidden = !doors.length || !!s.q; $('cats').hidden = $('souk').hidden = !!s.q;
+  const l = deals.filter((d) => here(d) && inCat(d, s.cat) && d.pct <= 80).sort((a, b) => b.score - a.score);
+  doors = Object.keys(stores).map((id) => l.find((d) => d.s === id)).filter(Boolean).sort((a, b) => b.score - a.score);
+  $('gatebox').hidden = !doors.length || !!s.q; $('cats').hidden = $('souk').hidden = !!s.q; $('shelves').hidden = !!s.q || s.cat !== 'all';
   if (!doors.length) return;
   door = (door + doors.length) % doors.length; const d = doors[door];
   $('door').replaceChildren(el('small', '', 'باب اليوم، ' + stores[d.s].name), el('span', 'n', '-' + d.pct + '%'), auto(el('span', 't', d.n)), el('span', 'p', fmt(d.p), [el('s', '', fmt(d.o))]));
@@ -317,14 +393,16 @@ function rail() {
   }), ...(all.length > s.shown ? [btn('more', 'عرض المزيد', () => { const x = $('rail').scrollLeft; s.shown += 40; rail(); $('rail').scrollLeft = x; })] : []));
 }
 function card(d) {
-  const b = btn('card ' + d.s, null, () => open(d));
-  b.append(el('span', 'hd', null, [el('b', '', '-' + d.pct + '%'), el('span', '', 'توفّر ' + fmt(d.save)), el('i', '', null, [icon(kind(d))])]),
-    el('span', 'bd', null, [(d.v || d.new) && el('span', 'mk', d.v ? 'أقل ثمن' : 'جديد'), auto(el('span', 't', d.n)), el('span', 'p', fmt(d.p), [el('s', '', fmt(d.o))]), el('span', 'st', stores[d.s].name)]));
-  b.querySelector('.hd').style.display = 'block'; return b;
+  const a = el('article', 'card ' + d.s), b = btn('hit', null, () => open(d)), sv = btn('sv', null, () => { toggle(d); sv.setAttribute('aria-pressed', saved.includes(d.u)); if (s.tab === 'saved') draw(); }, saved.includes(d.u)), fall = drop(d);
+  sv.append(icon('eye')); sv.setAttribute('aria-label', 'عيني فيه: ' + d.n);
+  b.append(el('span', 'hd', null, [el('b', '', '-' + d.pct + '%'), el('i', '', null, [icon(kind(d))])]),
+    el('span', 'bd', null, [fall ? el('span', 'drop', 'نزل ' + fmt(fall)) : (d.v || d.new) && el('span', 'mk', d.v ? 'أقل ثمن' : 'جديد'), auto(el('span', 't', d.n)), el('span', 'p', fmt(d.p), [el('s', '', fmt(d.o))]), el('span', 'save', 'توفّر ' + fmt(d.save)), el('span', 'meta', null, [el('span', 'st', stores[d.s].name), el('span', 'sc', d.score.toFixed(1) + '/10')])]));
+  b.querySelector('.hd').style.display = 'block'; b.querySelector('.sc').dir = 'ltr'; const go = link('buy', 'شوفو فالمتجر', d.u); go.setAttribute('aria-label', 'شوفو فالمتجر: ' + d.n); a.append(b, sv, go); return a;
 }
 function list() {
   const w = plain(s.q).split(/\s+/).filter(Boolean), k = s.sort;
-  const l = deals.filter((d) => here(d) && (s.q || inCat(d, s.cat)) && (!s.shop || d.s === s.shop) && w.every((x) => d.key.includes(x))).sort((a, b) => k === 'p' ? a.p - b.p : b[k] - a[k]);
+  const l = deals.filter((d) => here(d) && (s.q || inCat(d, s.cat)) && (!s.shop || d.s === s.shop) && (!s.max || d.p <= s.max) && w.every((x) => d.key.includes(x))).sort((a, b) => k === 'p' ? a.p - b.p : b[k] - a[k]);
+  $('follow').hidden = !s.q; $('follow').textContent = words.includes(s.q) ? 'توقّف عن تتبّعها' : 'تبّع هاد الكلمة'; $('follow').setAttribute('aria-pressed', words.includes(s.q));
   $('count').textContent = s.q ? 'نتائج البحث: ' + l.length : l.length.toLocaleString('en-US') + ' عرض';
   $('list').replaceChildren(...(l.length ? l.slice(0, s.n).map(card) : [el('p', '', s.q ? 'لم نجد شيئًا بهذا الاسم. أسماء المنتجات في المتاجر بالفرنسية، فجرّب مثلًا: chaussure أو parfum.' : 'لا يوجد عرض هنا الآن. جرّب قسمًا أو متجرًا آخر.')]));
   $('end').replaceChildren(...(l.length > s.n ? [btn('more', 'عرض المزيد', () => { s.n += 24; list(); })] : []));
@@ -350,16 +428,19 @@ function show(...kids) { $('dlg').replaceChildren(...kids); if (!$('dlg').open) 
 function sheet(cls, head, body) { const x = btn('close', '×', () => $('dlg').close()); x.setAttribute('aria-label', 'إغلاق'); show(el('div', 'sheet ' + cls, null, [el('div', 'hd', null, [x, ...head]), el('div', 'bd', null, body)])); }
 function open(d) {
   const on = saved.includes(d.u), url = /^https:\/\//.test(d.u) ? d.u : '#';
-  const keep = btn('alt', on ? 'محفوظ ✓' : 'عيني فيه', () => { saved = on ? saved.filter((u) => u !== d.u) : saved.concat(d.u); try { localStorage.hotaSaved = JSON.stringify(saved); } catch (e) {} open(d); if (s.tab === 'saved') draw(); }, on);
+  const keep = btn('alt', on ? 'محفوظ ✓' : 'عيني فيه', () => { toggle(d); open(d); draw(); }, on);
   sheet(d.s, [el('div', '', stores[d.s].name), el('div', 'pct', '-' + d.pct + '%')], [auto(el('h2', '', d.n)),
     el('div', '', null, [el('span', 'now', fmt(d.p)), el('s', '', fmt(d.o)), el('div', '', 'توفّر ' + fmt(d.save))]),
+    el('div', 'meta', null, [el('span', '', 'تقييم العرض'), Object.assign(el('span', 'sc', d.score.toFixed(1) + '/10'), { dir: 'ltr' })]),
+    d.pct > 80 && el('p', 'warn', 'تخفيض كبير جدًا. تأكد من الثمن الأصلي قبل أن تشتري.'),
+    drop(d) > 0 && el('b', '', 'نزل ' + fmt(drop(d)) + ' منذ حفظته'), spark(d),
     d.v ? el('b', '', 'أقل ثمن سجلناه خلال 30 يومًا') : d.low && el('b', '', 'كان أرخص خلال 30 يومًا: ' + fmt(d.low)),
     link('go', 'شوفو فموقع المتجر', url),
     el('div', 'two', null, [keep, link('alt', 'صيفطو فواتساب', 'https://wa.me/?text=' + encodeURIComponent(d.n + '\n' + fmt(d.p) + ' بدل ' + fmt(d.o) + ' (-' + d.pct + '%)\n' + url + '\n\nمن الريكلام: https://imassi.github.io/hota/'))]),
     el('b', '', DELIV[d.s] ? 'أين يوجد؟' : city ? 'فروع المتجر في ' + city : 'فروع المتجر'), !DELIV[d.s] && el('p', 'note', 'الموقع لا يذكر أي فرع يوجد فيه المنتج. اتصل قبل أن تتنقل.'), ...places(d),
     el('p', 'note', 'الثمنان كما نشرهما المتجر ' + ago(stores[d.s].at) + '، وقد يتغيران. الريكلام موقع مستقل عن المتجر.')]);
 }
-$('fresh').onclick = () => sheet('L', [el('h2', '', 'منين جاو هاد الأثمان؟'), el('p', '', ' ')], [el('p', '', 'من مواقع المتاجر نفسها فقط. لا نكتب أي ثمن بأيدينا.'),
+$('fresh').onclick = () => sheet('L', [el('h2', '', 'منين جاو هاد الأثمان؟'), el('p', '', ' ')], [el('p', '', 'من مواقع المتاجر نفسها فقط. لا نكتب أي ثمن بأيدينا.'), el('p', '', 'التقييم من 10 نحسبه آليًا من نسبة التخفيض ومبلغ التوفير وتاريخ الثمن عندنا. لا يدفع أي متجر ليرفعه.'),
   ...Object.entries(stores).map(([id, x]) => el('div', 'store ' + id, null, [el('span', '', x.name), el('span', '', x.count + ' عرض، ' + (x.ok ? ago(x.at) : 'تعذر آخر سحب'))]))]);
 $('dlg').onclick = (e) => { if (e.target === $('dlg')) $('dlg').close(); };
 $('bud').oninput = budget;
@@ -368,6 +449,8 @@ $('lens').append(icon('lens')); $('prev').append(icon('fwd')); $('next').append(
 $('prev').onclick = () => { door--; gate(); }; $('next').onclick = () => { door++; gate(); };
 $('q').oninput = () => { const was = !!s.q; s.q = $('q').value.trim(); s.n = 24; if (was !== !!s.q) draw(); else list(); };
 $('q').onkeydown = (e) => { if (e.key === 'Enter') { e.target.blur(); if (s.q) $('all').scrollIntoView(); } };
+$('max').onchange = (e) => { s.max = +e.target.value; s.n = 24; list(); };
+$('follow').onclick = () => { words = words.includes(s.q) ? words.filter((w) => w !== s.q) : words.concat(s.q).slice(-8); store(); hung(); list(); };
 $('sort').onchange = (e) => { s.sort = e.target.value; s.n = 24; list(); };
 $('city').append(new Option('كل المدن', ''), ...CITIES.map((c) => new Option(c, c))); $('city').value = city;
 $('city').onchange = (e) => { city = e.target.value; try { localStorage.hotaCity = city; } catch (x) {} reset(); };
