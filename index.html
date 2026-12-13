@@ -72,9 +72,9 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .cat{flex:1 0 82px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.3;min-height:104px}
 .cat i,.card i{display:grid;place-items:center;clip-path:var(--star)}
 .cat i{width:68px;height:68px;background:var(--green);color:var(--rose);transition:transform .35s,background .2s}
-.cat svg{width:30px;height:30px}
-.cat:hover i{transform:rotate(45deg)}.cat:hover svg{transform:rotate(-45deg)}.cat svg{transition:transform .35s}
-.cat[aria-pressed=true] i{background:var(--madder);color:#fff}.cat[aria-pressed=true]{color:var(--madder)}
+.cat img{width:88%;height:88%;object-fit:cover;clip-path:var(--star)}
+.cat:hover i{transform:scale(1.08)}
+.cat[aria-pressed=true] i{background:var(--madder)}.cat[aria-pressed=true] img{width:78%;height:78%}.cat[aria-pressed=true]{color:var(--madder)}
 .S{--c:#f8c04f}.D{--c:#86d3b5}.A{--c:#f7a3b7}.I{--c:#beb5f4}.C{--c:#ffa27c}.L{--c:var(--white)}
 
 /* سوق الخيوط */
@@ -124,10 +124,13 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;strok
 .spark{width:100%;height:84px;display:block}
 nav em{position:absolute;top:4px;inset-inline-start:calc(50% + 8px);font:700 11px/18px var(--display);min-width:18px;border-radius:9px;background:var(--madder);color:#fff;text-align:center;padding:0 4px}
 .card:hover{transform:translateY(-4px)}
-.card .hd{position:relative;background:var(--c);height:168px;overflow:hidden}
-.card .hd b{position:absolute;inset:14px 14px auto auto;font:900 27px/1.1 var(--display);direction:ltr}
-.card .hd i{position:absolute;left:50%;bottom:0;width:104px;height:112px;margin-left:-52px;background:var(--white);clip-path:path("M18 112V81A46 46 0 1 1 86 81V112Z")}
-.card .hd svg{width:52px;height:52px;margin-top:8px;stroke-width:1.4}
+.card .hd{position:relative;background:var(--c);height:184px;overflow:hidden}
+.card .hd b{position:absolute;z-index:1;inset:8px 8px auto auto;font:900 21px/1 var(--display);direction:ltr;background:var(--deep);color:var(--saffron);border-radius:12px;padding:8px 9px 9px}
+.arch{display:block;border-radius:999px 999px 0 0;overflow:hidden;background:var(--white)}.sheet .arch{width:150px;height:164px}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet .arch{margin:4px auto 0}.sheet .pct{font-size:56px!important;padding-bottom:6px!important}
+.about{font-size:12px;color:var(--soft)}
+.card .hd i.arch{position:absolute;inset:14px 18px 0;clip-path:none;border:4px solid var(--white);border-bottom:0}
 .card .save{font-size:13px;font-weight:700;color:var(--green)}
 .buy{margin:0 14px 14px;min-height:44px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:15px}
 .buy:hover{background:var(--madder)}
@@ -183,7 +186,7 @@ nav button{flex:none;flex-direction:row;min-height:48px;padding:0 14px;font-size
 nav em{position:static}
 .wall{padding-top:0}.wall .in{grid-template-columns:1.1fr 1fr;align-items:center;gap:48px}
 .wall .say{font-size:19px}.gatebox{margin-top:34px;align-self:end}
-.cats{justify-content:center;padding-top:34px}.cat i{width:84px;height:84px}.cat svg{width:36px;height:36px}.cat{font-size:15px;min-height:128px}
+.cats{justify-content:center;padding-top:34px}.cat i{width:84px;height:84px}.cat{font-size:15px;min-height:128px}
 h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:18px}
 #stage{height:560px}dialog{margin:auto}.sheet{border-radius:24px}
 .ribbon{height:32px;background-size:64px 32px}
@@ -220,7 +223,7 @@ h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)
 <section class="souk dark" id="souk"><div class="ribbon" aria-hidden="true"></div><div class="top"><h2>سوق الخيوط</h2><div class="seg" id="modes"></div></div>
 <div id="stage"><div id="ticks" aria-hidden="true"></div><div id="rail" tabindex="0" aria-label="شريط العروض"></div></div></section>
 <section class="all" id="all"><div class="top"><h2 id="count"></h2><div class="pick"><button class="chip" id="follow" hidden></button><select id="max" aria-label="الثمن"><option value="0">كل الأثمان</option><option value="50">حتى 50 درهم</option><option value="100">حتى 100 درهم</option><option value="300">حتى 300 درهم</option><option value="1000">حتى 1000 درهم</option></select><select id="sort" aria-label="الترتيب"><option value="score">الأفضل</option><option value="pct">أكبر نسبة</option><option value="save">أكبر توفير</option><option value="p">الأرخص أولًا</option></select></div></div>
-<div class="chips" id="shops"></div><div class="in"><div class="grid" id="list"></div><div class="end" id="end"></div></div></section>
+<div class="chips" id="shops"></div><div class="in"><p class="about" style="margin:0 0 12px">الصور تقريبية، لنوع المنتج فقط.</p><div class="grid" id="list"></div><div class="end" id="end"></div></div></section>
 </main>
 
 <main id="v-budget" class="page" hidden><div class="in">
@@ -234,6 +237,7 @@ h2{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr)
 
 <footer class="dark"><div class="ribbon" aria-hidden="true"></div><div class="in">
 <p><b>الريكلام موقع مستقل.</b> لا تربطه شراكة ولا تمثيل بأي متجر مذكور فيه. أسماء المتاجر والعلامات ملك لأصحابها، ونذكرها فقط لنبيّن مصدر كل عرض. لا نستعمل شعاراتها ولا صورها.</p>
+<p>الصور <b>تقريبية</b>: تبيّن نوع المنتج، لا المنتج نفسه. كلها صور حرة (CC0)، <a href="icons/p/credits.txt">وهذه مصادرها</a>.</p>
 <p>الأثمان كما نشرتها مواقع المتاجر، وقد تتغير. الثمن المعتمد هو ثمن المتجر.</p>
 <p>تمثّل متجرًا وتريد تصحيح معلومة أو حذفها؟ <a href="https://github.com/imassi/hota/issues" target="_blank" rel="noopener">اكتب لنا</a></p>
 </div></footer>
@@ -300,7 +304,13 @@ const WINTER = /\b(doudounes?|polaires?|manteaux?|parkas?|anoraks?|bonnets?|gant
 const inCat = (d, c) => c === 'all' || (c === 'winter' ? !d.t.includes('food') && !/golf|boxe|muscul|velo|running|football|gaming|\bvoile\b/.test(d.key) && WINTER.test(d.key) : c === 'pack' ? PACK.test(d.key) : c === 'clear' ? d.pct >= 60 && d.pct <= 80 : c === 'u100' ? d.p < 100 : c === 'new' ? d.new : d.t.includes(c));
 // أول كلمة تطابق اسم المنتج تختار رسمه
 const LOOK = [['tree', /sapin|guirlande|noel/], ['cap', /casquette|bonnet|chapeau/], ['glasses', /lunettes?|masque de/], ['sock', /chaussettes?/], ['shoe', /chaussures?|baskets?|bottes?|sandales?|claquettes?|tongs?|crampons|sneakers?/], ['swim', /maillots? de bain|bikini|culotte|neoprene|combinaison|1 piece|une piece/], ['tent', /\btente|tipi|camping|couchage/], ['bag', /\bsacs?\b|sac a dos|valise|bagage|cabas/], ['fish', /peche|poisson|moulinet|\bthon\b|sardine/], ['bike', /\bvelos?\b|\bvtt\b|cadre|derailleur/], ['gym', /haltere|musculation|fitness mat|\bpoids\b|disque|elastique/], ['pants', /pantalon|legging|short|jogging|\bjean/], ['shirt', /shirt|maillot|debardeur|sweat|veste|polo|manteau|doudoune|polaire|pull|chemise|pyjama|coupe.vent/], ['ball', /raquette|tennis|\bballons?\b|football|basketball/], ['fridge', /refrigerateur|congelateur|frigo/], ['washer', /machine a laver|lave.linge|lave.vaisselle|seche.linge/], ['iron', /repasser|\bfer\b|vapeur/], ['screen', /\btv\b|televiseur|ecran|smart|pouces/], ['mixer', /mixeur|blender|hachoir|batteur|presse|robot|moulin\b|centrifugeuse|batteuse/], ['pan', /poele|casserole|friteuse|grill|plancha|tefal|marmite|cocotte|four\b|faitout/], ['bed', /matelas|\blit\b|couette|oreiller|sommier/], ['towel', /serviette|drap|rideau|housse|tapis|plaid|nappe|torchon/], ['sofa', /chaise|canape|fauteuil|tabouret|\btable\b|banc\b/], ['cup', /bouilloire|verre|tasse|mug|cafetiere|bol\b|carafe/], ['bottle', /nivea|shampoo?ing|creme|lotion|gel douche|deodorant|parfum|savon/]];
-const kind = (d) => (LOOK.find(([, r]) => r.test(d.key)) || [0])[0] ||  ['food', 'beauty', 'tech', 'kids', 'women', 'style', 'home'].find((c) => d.t.includes(c)) || 'home';
+const MORE = [['cheese', /fromage|cheddar|jben|edam|vache qui rit/], ['chocolate', /chocolat|ferrero|lindor|kinder|rocher|lindt/], ['food', /./]];
+const FIRST = [['hair', /cheveux|lisseur|brosse a|boucleur/], ['audio', /ecouteurs?|casque audio|enceinte|sound tower|haut.parleur|airpods/], ['watch', /montre|chronometre|cardiofrequence/], ['gloves', /\bgants?\b/], ['swim', /maillot de bain|natation|bonnet de bain/], ['pool', /piscine|bouee|brassards|gonflable/], ['candle_b', /bougie/], ['shoe', /duramo|court base|runvista|runfalcon|semelle|ftww|\bsho\b/], ['plate', /assiette|porcelaine|saladier|vaisselle|soupiere/], ['kettle', /bouilloire|theiere/], ['tent', /\bgolf\b|chasse|jumelles|baton|chien|gourde|randonnee hike|boussole|lampe frontale/], ['pants', /bermuda|boxer|corsaire|collants?|cuissard/], ['women', /brassiere|justaucorps|soutien|\brobe\b|jupe/], ['shirt', /maillot manches|maillot de|survetement|gilet|cardigan/], ['cook', /gau?ffrier|toaster|grille.pain|yaourtiere|cuiseur|barbecue|balance cuisine|cuisson|cuisiniere|micro.onde|plaque|inox|\brape\b|ustensile|autocuiseur/]];
+const kind = (d) => (d.t.includes('food') ? MORE : FIRST).concat(d.t.includes('food') ? [] : LOOK).concat([['home', /./]]).reduce((x, [k, r]) => x || (r.test(d.key) && k !== 'home' ? k : ''), '') || (LOOK.find(([, r]) => r.test(d.key)) || [0])[0] ||  ['food', 'beauty', 'tech', 'kids', 'women', 'style', 'home'].find((c) => d.t.includes(c)) || 'home';
+// صور حقيقية برخصة CC0 (المصادر في icons/p/credits.txt). تقريبية: تمثّل نوع المنتج لا المنتج نفسه
+const PHOTO = { racket: ['style'], mixer: ['cook'], pan: ['pan', 'cook'], bottle: ['cream', 'cream_b'], beauty: ['beauty', 'cream_b'], glasses: ['glasses', 'glasses_b'], bike: ['bike', 'bike_b'], towel: ['towel', 'towel_b'], women: ['women', 'women_b'], tree: ['tree', 'tree_b'], food: ['food', 'food_b'] };
+const photo = (k, u) => { const l = PHOTO[k] || [k], m = new Image(); m.loading = 'lazy'; m.decoding = 'async'; m.alt = ''; m.width = m.height = 360; m.src = 'icons/p/' + l[(u || '').length % l.length] + '.jpg'; return m; };
+const TILE = { all: 'home', new: 'watch', winter: 'sock', clear: 'shirt', pack: 'candle_b', u100: 'cup', home: 'sofa', style: 'style', tech: 'audio', food: 'food_b', beauty: 'cream' };
 const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 function take(x) {
@@ -321,7 +331,7 @@ function draw() {
   badge();
   const cats = CATS.filter(([c]) => deals.some((d) => here(d) && inCat(d, c)));
   if (s.tab === 'home') {
-    $('cats').replaceChildren(...cats.map(([c, l]) => { const b = btn('cat', null, () => { s.cat = c; reset(); }, s.cat === c); b.append(el('i', '', null, [icon(ICONS[c] ? c : 'all')]), l); return b; }));
+    $('cats').replaceChildren(...cats.map(([c, l]) => { const b = btn('cat', null, () => { s.cat = c; reset(); }, s.cat === c); b.append(el('i', '', null, [photo(TILE[c] || c)]), l); return b; }));
     $('modes').replaceChildren(...[['pct', 'أكبر نسبة'], ['save', 'أكبر توفير']].map(([m, l]) => btn('', l, () => { s.mode = m; s.shown = 40; draw(); $('rail').scrollLeft = 0; }, s.mode === m)));
     const ids = Object.keys(stores).filter((id) => deals.some((d) => d.s === id && here(d)));
     if (!ids.includes(s.shop)) s.shop = '';
@@ -395,7 +405,7 @@ function rail() {
 function card(d) {
   const a = el('article', 'card ' + d.s), b = btn('hit', null, () => open(d)), sv = btn('sv', null, () => { toggle(d); sv.setAttribute('aria-pressed', saved.includes(d.u)); if (s.tab === 'saved') draw(); }, saved.includes(d.u)), fall = drop(d);
   sv.append(icon('eye')); sv.setAttribute('aria-label', 'عيني فيه: ' + d.n);
-  b.append(el('span', 'hd', null, [el('b', '', '-' + d.pct + '%'), el('i', '', null, [icon(kind(d))])]),
+  b.append(el('span', 'hd', null, [el('b', '', '-' + d.pct + '%'), el('i', 'arch', null, [photo(kind(d), d.u)])]),
     el('span', 'bd', null, [fall ? el('span', 'drop', 'نزل ' + fmt(fall)) : (d.v || d.new) && el('span', 'mk', d.v ? 'أقل ثمن' : 'جديد'), auto(el('span', 't', d.n)), el('span', 'p', fmt(d.p), [el('s', '', fmt(d.o))]), el('span', 'save', 'توفّر ' + fmt(d.save)), el('span', 'meta', null, [el('span', 'st', stores[d.s].name), el('span', 'sc', d.score.toFixed(1) + '/10')])]));
   b.querySelector('.hd').style.display = 'block'; b.querySelector('.sc').dir = 'ltr'; const go = link('buy', 'شوفو فالمتجر', d.u); go.setAttribute('aria-label', 'شوفو فالمتجر: ' + d.n); a.append(b, sv, go); return a;
 }
@@ -429,8 +439,9 @@ function sheet(cls, head, body) { const x = btn('close', '×', () => $('dlg').cl
 function open(d) {
   const on = saved.includes(d.u), url = /^https:\/\//.test(d.u) ? d.u : '#';
   const keep = btn('alt', on ? 'محفوظ ✓' : 'عيني فيه', () => { toggle(d); open(d); draw(); }, on);
-  sheet(d.s, [el('div', '', stores[d.s].name), el('div', 'pct', '-' + d.pct + '%')], [auto(el('h2', '', d.n)),
+  sheet(d.s, [el('div', '', stores[d.s].name), el('div', 'pct', '-' + d.pct + '%'), el('div', 'arch', null, [photo(kind(d), d.u)])], [auto(el('h2', '', d.n)),
     el('div', '', null, [el('span', 'now', fmt(d.p)), el('s', '', fmt(d.o)), el('div', '', 'توفّر ' + fmt(d.save))]),
+    el('p', 'about', 'الصورة تقريبية، لنوع المنتج فقط. شوف الصورة الحقيقية فموقع المتجر.'),
     el('div', 'meta', null, [el('span', '', 'تقييم العرض'), Object.assign(el('span', 'sc', d.score.toFixed(1) + '/10'), { dir: 'ltr' })]),
     d.pct > 80 && el('p', 'warn', 'تخفيض كبير جدًا. تأكد من الثمن الأصلي قبل أن تشتري.'),
     drop(d) > 0 && el('b', '', 'نزل ' + fmt(drop(d)) + ' منذ حفظته'), spark(d),
