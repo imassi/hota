@@ -17,19 +17,23 @@ import android.webkit.WebViewClient;
 // يعرض موقع الريكلام بملء الشاشة. روابط المتاجر والهاتف تُفتح خارج التطبيق.
 public class MainActivity extends Activity {
   static final String HOME = "https://imassi.github.io/hota/";
+  static final java.util.List<String> SITE = java.util.Arrays.asList("riklam.ma", "www.riklam.ma");
   WebView web;
   GeolocationPermissions.Callback geo;
   String geoOrigin;
 
   static boolean ours(Uri u) {
     String p = u.getPath();
-    return "https".equals(u.getScheme()) && "imassi.github.io".equals(u.getHost()) && p != null && p.startsWith("/hota");
+    String h = u.getHost();
+    if (!"https".equals(u.getScheme()) || h == null) return false;
+    // الدومين ديالنا، والعنوان القديم ديال GitHub
+    return SITE.contains(h) || ("imassi.github.io".equals(h) && p != null && p.startsWith("/hota"));
   }
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     web = new WebView(this);
-    web.setBackgroundColor(0xFFF3B8A2);
+    web.setBackgroundColor(0xFF9FC3EE);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
@@ -47,12 +51,13 @@ public class MainActivity extends Activity {
       }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (!r.isForMainFrame()) return;
-        v.loadDataWithBaseURL(HOME, "<html dir='rtl'><meta name='viewport' content='width=device-width'><body style='background:#06312a;color:#fff;font:20px sans-serif;text-align:center;padding-top:35vh'>لا يوجد اتصال بالإنترنت<br><br><a style='color:#f4ae2b' href='" + HOME + "'>أعد المحاولة</a>", "text/html", "utf-8", null);
+        v.loadDataWithBaseURL(HOME, "<html dir='rtl'><meta name='viewport' content='width=device-width'><body style='background:#142a5c;color:#fff;font:20px sans-serif;text-align:center;padding-top:35vh'>لا يوجد اتصال بالإنترنت<br><br><a style='color:#eaa63b' href='" + HOME + "'>أعد المحاولة</a>", "text/html", "utf-8", null);
       }
     });
     web.setWebChromeClient(new WebChromeClient() {
       @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback c) {
-        if (!"https://imassi.github.io".equals(origin.replaceAll("/$", ""))) { c.invoke(origin, false, false); return; }
+        String o = origin.replaceAll("/$", "");
+        if (!"https://imassi.github.io".equals(o) && !SITE.contains(Uri.parse(o).getHost())) { c.invoke(origin, false, false); return; }
         if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) { c.invoke(origin, true, false); return; }
         geo = c; geoOrigin = origin;
         requestPermissions(new String[] { Manifest.permission.ACCESS_COARSE_LOCATION }, 1);
